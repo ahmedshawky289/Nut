@@ -1,0 +1,179 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>نتلوه | أحمد السعيد مندور</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="icon" href="images/favicon.ico" type="image/x-icon">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&family=Rakkas&display=swap" rel="stylesheet">
+</head>
+<body>
+    <nav>
+        <a href="index.html">الرئيسية</a>
+        <a href="azkar.html">الأذكار</a>
+        <a href="sheikhs.html">القارئ</a>
+        <a href="مواقيت الصلاة.html">مواقيت الصلاة</a>
+        <a href="quran.html">القرآن الكريم</a>
+    </nav>
+
+    <main>
+        <section class="hero-section">
+            <div class="hero-content">
+                <h1>الشيخ أحمد السعيد مندور</h1>
+                <p>استمع إلى تلاوات عذبة بصوت الشيخ أحمد السعيد مندور</p>
+            </div>
+            <img src="أحمد السعيد مندور.jpg" alt="الشيخ أحمد السعيد مندور" class="hero-image">
+        </section>
+
+        <div style="text-align: center; margin: 2rem 0;">
+            <button id="playAllBtn" class="btn-play" style="padding: 1rem 2rem; font-size: 1.2rem;">▶ تشغيل الكل</button>
+            <button id="stopAllBtn" class="btn-pause" style="padding: 1rem 2rem; font-size: 1.2rem;">⏸ إيقاف الكل</button>
+        </div>
+
+        <div class="audio-grid" id="audioGrid">
+            <!-- سيتم ملء السور هنا بواسطة JavaScript -->
+        </div>
+    </main>
+
+    <div class="mo">صَلَّى عَلَـيَّ النبي</div>
+    <footer>
+        <p>© 2025 نتلوه. جميع الحقوق محفوظة.</p>
+    </footer>
+
+    <script>
+        // قائمة السور مع روابطها
+        const surahs = [
+            { name: "سورة الفاتحة", id: "001", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/001.mp3" },
+            { name: "سورة البقرة", id: "002", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/002.mp3" },
+            { name: "سورة آل عمران", id: "003", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/003.mp3" },
+            { name: "سورة النساء", id: "004", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/004.mp3" },
+            { name: "سورة المائدة", id: "005", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/005.mp3" },
+            { name: "سورة الأنعام", id: "006", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/006.mp3" },
+            { name: "سورة الأعراف", id: "007", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/007.mp3" },
+            { name: "سورة يونس", id: "010", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/010.mp3" },
+            { name: "سورة يوسف", id: "012", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/012.mp3" },
+            { name: "سورة الرعد", id: "013", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/013.mp3" },
+            { name: "سورة إبراهيم", id: "014", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/014.mp3" },
+            { name: "سورة الإسراء", id: "017", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/017.mp3" },
+            { name: "سورة الكهف", id: "018", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/018.mp3" },
+            { name: "سورة مريم", id: "019", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/019.mp3" },
+            { name: "سورة الأنبياء", id: "021", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/021.mp3" },
+            { name: "سورة الحج", id: "022", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/022.mp3" },
+            { name: "سورة المؤمنون", id: "023", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/023.mp3" },
+            { name: "سورة النور", id: "024", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/024.mp3" },
+            { name: "سورة الفرقان", id: "025", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/025.mp3" },
+            { name: "سورة الشعراء", id: "026", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/026.mp3" },
+            { name: "سورة القصص", id: "028", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/028.mp3" },
+            { name: "سورة لقمان", id: "031", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/031.mp3" },
+            { name: "سورة السجدة", id: "032", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/032.mp3" },
+            { name: "سورة فاطر", id: "035", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/035.mp3" },
+            { name: "سورة يس", id: "036", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/036.mp3" },
+            { name: "سورة الصافات", id: "037", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/037.mp3" },
+            { name: "سورة غافر", id: "040", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/040.mp3" },
+            { name: "سورة فصلت", id: "041", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/041.mp3" },
+            { name: "سورة الملك", id: "067", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/067.mp3" },
+            { name: "سورة الرحمن", id: "055", url: "https://ia601502.us.archive.org/28/items/ahmed-alsaed-mndur/055.mp3" }
+        ];
+
+        let currentPlayingIndex = -1;
+        let isPlayingAll = false;
+
+        // إنشاء عناصر الصوت والأزرار
+        function initAudioGrid() {
+            const grid = document.getElementById('audioGrid');
+            grid.innerHTML = '';
+
+            surahs.forEach((surah, index) => {
+                const item = document.createElement('div');
+                item.className = 'audio-item';
+                item.id = `item-${surah.id}`;
+
+                item.innerHTML = `
+                    <span class="audio-title">${surah.name}</span>
+                    <audio id="audio-${surah.id}" src="${surah.url}"></audio>
+                    <div class="audio-controls">
+                        <button class="btn-play" onclick="playAudio('${surah.id}', ${index})">تشغيل ▶</button>
+                        <button class="btn-pause" onclick="pauseAudio('${surah.id}')">إيقاف ⏸</button>
+                    </div>
+                `;
+
+                grid.appendChild(item);
+
+                // إضافة حدث نهاية التشغيل
+                const audio = document.getElementById(`audio-${surah.id}`);
+                audio.addEventListener('ended', () => {
+                    if (isPlayingAll) {
+                        playNextSurah(index);
+                    }
+                });
+            });
+        }
+
+        function playAudio(id, index) {
+            // إيقاف أي صوت آخر يعمل حالياً
+            document.querySelectorAll('audio').forEach(audio => {
+                audio.pause();
+            });
+
+            currentPlayingIndex = index;
+            isPlayingAll = true;
+            document.getElementById(`audio-${id}`).play();
+            updatePlayingState();
+        }
+
+        function pauseAudio(id) {
+            document.getElementById(`audio-${id}`).pause();
+            isPlayingAll = false;
+            updatePlayingState();
+        }
+
+        function playNextSurah(currentIndex) {
+            if (currentIndex + 1 < surahs.length) {
+                const nextSurah = surahs[currentIndex + 1];
+                playAudio(nextSurah.id, currentIndex + 1);
+            } else {
+                isPlayingAll = false;
+                updatePlayingState();
+            }
+        }
+
+        function playAll() {
+            if (surahs.length > 0) {
+                playAudio(surahs[0].id, 0);
+            }
+        }
+
+        function stopAll() {
+            document.querySelectorAll('audio').forEach(audio => {
+                audio.pause();
+                audio.currentTime = 0;
+            });
+            isPlayingAll = false;
+            currentPlayingIndex = -1;
+            updatePlayingState();
+        }
+
+        function updatePlayingState() {
+            const playAllBtn = document.getElementById('playAllBtn');
+            const stopAllBtn = document.getElementById('stopAllBtn');
+
+            if (isPlayingAll) {
+                playAllBtn.style.opacity = '0.6';
+                stopAllBtn.style.opacity = '1';
+            } else {
+                playAllBtn.style.opacity = '1';
+                stopAllBtn.style.opacity = '0.6';
+            }
+        }
+
+        // ربط الأزرار العامة
+        document.getElementById('playAllBtn').addEventListener('click', playAll);
+        document.getElementById('stopAllBtn').addEventListener('click', stopAll);
+
+        // تهيئة الشبكة عند تحميل الصفحة
+        initAudioGrid();
+        updatePlayingState();
+    </script>
+</body>
+</html>
